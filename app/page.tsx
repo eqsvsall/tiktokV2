@@ -1,17 +1,19 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import ToolsSection from "@/components/ToolsSection";
-import Footer from "@/components/Footer";
+import Navbar from '@/components/Navbar';
+import Hero from '@/components/Hero';
+import CategoryMarquee from '@/components/CategoryMarquee';
+import ToolsGrid from '@/components/ToolsGrid';
+import CategoryStats from '@/components/CategoryStats';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <ToolsSection />
-      </main>
+    <main>
+      <Navbar />
+      <Hero />
+      <CategoryMarquee />
+      <ToolsGrid />
+      <CategoryStats />
       <Footer />
-    </>
+    </main>
   );
 }

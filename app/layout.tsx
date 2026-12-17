@@ -1,35 +1,27 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
+import type { Metadata, Viewport } from 'next';
+import { Archivo, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import SmoothScroll from '@/components/SmoothScroll';
+import './globals.css';
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display-raw",
-  weight: ["500", "700"],
-});
-
-const ui = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-ui-raw",
-  weight: ["400", "500", "600", "700"],
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono-raw",
-  weight: ["400", "500", "600"],
-});
+const display = Archivo({ subsets: ['latin'], variable: '--font-display' });
+const body = Instrument_Sans({ subsets: ['latin'], variable: '--font-body', weight: ['400', '500', '600', '700'] });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', weight: ['400', '500'] });
 
 export const metadata: Metadata = {
-  title: "EQSVSALL Tools",
-  description: "Satu platform, semua tools — generator, downloader, stalker, islami, bot, komik, AI.",
+  title: 'EQSVSALL.TOOLS — Kumpulan tools serba ada',
+  description: 'Download, generate, dan stalk dalam satu web. 52+ tools gratis, tanpa login, tanpa ribet.',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#EAF2FF',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${display.variable} ${ui.variable} ${mono.variable}`}>
-      <body>
+    <html lang="id">
+      <body className={`${display.variable} ${body.variable} ${mono.variable}`}>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
