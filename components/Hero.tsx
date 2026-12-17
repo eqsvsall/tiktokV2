@@ -91,7 +91,7 @@ export default function Hero() {
 
         <p className="hero-sub">
           Dari generator meme dan kartu, downloader TikTok &amp; Spotify, stalker
-          game, sampai jadwal sholat — semuanya ada di <code>eqsvsall.tools</code>,
+          game, sampai jadwal sholat — semuanya ada di <code>EQSVSALL</code>,
           tanpa buka banyak aplikasi.
         </p>
 
