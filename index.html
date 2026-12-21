@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TOOLS — All-in-One Toolkit</title>
+<meta name="description" content="KKJ, Brat Video, Brat 3, Fake Dana, Fake OVO, TikTok Downloader">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<canvas id="orbit-bg"></canvas>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text" id="loadingText">Memproses...</div>
+</div>
+
+<nav>
+  <div class="nav-logo" onclick="switchPage('home')">
+    <div class="nav-logo-mark">T</div>
+    <span>TOOLS / HUB</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="switchPage('kkj'); return false;">KKJ</a></li>
+    <li><a href="#" onclick="switchPage('bratvid'); return false;">Brat Video</a></li>
+    <li><a href="#" onclick="switchPage('brat3'); return false;">Brat 3</a></li>
+    <li><a href="#" onclick="switchPage('fakedana'); return false;">Fake Dana</a></li>
+    <li><a href="#" onclick="switchPage('fakeovo'); return false;">Fake OVO</a></li>
+    <li><a href="#" onclick="switchPage('tiktok'); return false;">TikTok DL</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="switchPage('home'); closeMenu(); return false;">Home <span class="tag">MAIN</span></a>
+  <a href="#" onclick="switchPage('kkj'); closeMenu(); return false;">KKJ Card <span class="tag">CANVAS</span></a>
+  <a href="#" onclick="switchPage('bratvid'); closeMenu(); return false;">Brat Video <span class="tag">VIDEO</span></a>
+  <a href="#" onclick="switchPage('brat3'); closeMenu(); return false;">Brat 3 Layer <span class="tag">IMAGE</span></a>
+  <a href="#" onclick="switchPage('fakedana'); closeMenu(); return false;">Fake Dana <span class="tag">MAKER</span></a>
+  <a href="#" onclick="switchPage('fakeovo'); closeMenu(); return false;">Fake OVO <span class="tag">MAKER</span></a>
+  <a href="#" onclick="switchPage('tiktok'); closeMenu(); return false;">TikTok Downloader <span class="tag">API</span></a>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-meta"><span class="dot"></span> All-in-One Toolkit · 6 Tools in 1</div>
+    <h1 id="heroTitle">
+      <span class="word">Semua</span>
+      <span class="word italic">Tools</span><br>
+      <span class="word">dalam</span>
+      <span class="word italic">Satu.</span>
+    </h1>
+    <p class="hero-tagline">KKJ Card, Brat Video, Brat 3 Layer, Fake Dana, Fake OVO, dan TikTok Downloader. Gratis, cepat, tanpa login.</p>
+    <div style="opacity:0; transform: translateY(20px);" class="hero-cta">
+      <a href="#" onclick="switchPage('kkj'); return false;" class="btn btn-primary">Mulai Explore →</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-num">01 / TOOLS</div>
+      <h2 class="section-title">Pilih <span class="italic">Tools</span></h2>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card" onclick="switchPage('kkj')">
+        <div class="tool-num">01</div>
+        <div class="tool-title">KKJ Card</div>
+        <div class="tool-desc">Kartu Keterangan Jomok Kekaisaran Rongawi. PNG 1000x600.</div>
+        <div class="tool-tag">CANVAS</div>
+      </div>
+      <div class="tool-card" onclick="switchPage('bratvid')">
+        <div class="tool-num">02</div>
+        <div class="tool-title">Brat Video</div>
+        <div class="tool-desc">Video style Brat dengan animasi bounce per kata. WebM 60 FPS.</div>
+        <div class="tool-tag">VIDEO</div>
+      </div>
+      <div class="tool-card" onclick="switchPage('brat3')">
+        <div class="tool-num">03</div>
+        <div class="tool-title">Brat 3 Layer</div>
+        <div class="tool-desc">Gambar Brat dengan 3 layer teks. PNG 1000x1000.</div>
+        <div class="tool-tag">IMAGE</div>
+      </div>
+      <div class="tool-card" onclick="switchPage('fakedana')">
+        <div class="tool-num">04</div>
+        <div class="tool-title">Fake Dana</div>
+        <div class="tool-desc">Generator fake saldo DANA. Upload background sendiri.</div>
+        <div class="tool-tag">MAKER</div>
+      </div>
+      <div class="tool-card" onclick="switchPage('fakeovo')">
+        <div class="tool-num">05</div>
+        <div class="tool-title">Fake OVO</div>
+        <div class="tool-desc">Generator fake saldo OVO. Upload background sendiri.</div>
+        <div class="tool-tag">MAKER</div>
+      </div>
+      <div class="tool-card" onclick="switchPage('tiktok')">
+        <div class="tool-num">06</div>
+        <div class="tool-title">TikTok DL</div>
+        <div class="tool-desc">Download video TikTok tanpa watermark. Via API.</div>
+        <div class="tool-tag">API</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- KKJ -->
+<div class="page" id="page-kkj">
+  <section class="hero" style="min-height: auto; padding-bottom: 40px;">
+    <div class="hero-meta"><span class="dot"></span> Kartu Keterangan Jomok</div>
+    <h1 style="margin-bottom: 16px;"><span class="word">Kartu</span><span class="word italic">Jomok</span></h1>
+    <p class="hero-tagline" style="margin-bottom: 0;">Kartu Keterangan Jomok Kekaisaran Rongawi. PNG 1000x600.</p>
+  </section>
+  <section>
+    <div class="section-head">
+      <div class="section-num">01 / KKJ</div>
+      <h2 class="section-title">Terbitkan <span class="italic">Kartu</span></h2>
+    </div>
+    <div class="gen-wrap">
+      <form class="gen-form" onsubmit="event.preventDefault();">
+        <div class="gen-field"><label>Nama Lengkap</label><input type="text" id="kkjName" placeholder="cth: Budi Santoso" value="Budi Santoso"></div>
+        <div class="gen-row">
+          <div class="gen-field"><label>Umur</label><input type="number" id="kkjAge" min="18" max="37" value="21"></div>
+          <div class="gen-field"><label>Level Jomok (0-10)</label><input type="number" id="kkjLevel" min="0" max="10" value="7"></div>
+        </div>
+        <div class="gen-field"><label>Domisili</label><input type="text" id="kkjCity" placeholder="cth: Ngawi Tengah" value="Robogor, Kekaisaran Rongawi"></div>
+        <div class="gen-field">
+          <label>Foto Profil (Opsional)</label>
+          <div class="file-input-wrap"><input type="file" id="kkjPhoto" accept="image/*"><span class="icon">[+]</span><p id="kkjFileName">Tap untuk upload foto</p></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="randomizeKkj()">Acak Data Jomok</button>
+      </form>
+      <div>
+        <div class="card-preview-wrap">
+          <div class="card-scale-wrapper" id="kkjCardScaleWrapper">
+            <div class="live-card" id="kkjLiveCard">
+              <div class="card-head">
+                <div class="card-brand">
+                  <div class="card-brand-mark">R</div>
+                  <div><div class="card-brand-text">Kekaisaran Rongawi</div><div class="card-brand-sub">Departemen Keterangan Jomok</div></div>
+                </div>
+                <div class="card-serial">Nomor Surat<strong id="kkjCardSerial">KSR-4221-1337</strong><div class="form-text">Monarki Hibrida Federal - 567 SM</div></div>
+              </div>
+              <div class="card-title-row">
+                <div class="card-title">Kartu Keterangan Jomok</div>
+                <div><div class="card-motto">Himme Zovaste Rongawe</div><div class="card-motto-sub">Kerajaan - 567 SM - Jomoknisme (JMK5)</div></div>
+              </div>
+              <div class="card-body">
+                <div class="card-photo-area">
+                  <div class="card-photo-box" id="kkjCardPhotoBox">
+                    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+                    <div class="card-photo-placeholder" id="kkjPhotoPlaceholder"><span>FOTO</span><span>3x4</span></div>
+                    <img id="kkjCardPhotoImg" src="" style="display:none;" alt="Foto">
+                  </div>
+                  <div class="card-photo-label">Pas Foto - 3x4</div>
+                </div>
+                <div class="card-fields">
+                  <div>
+                    <div class="card-field-label">Nama Lengkap</div>
+                    <div class="card-field-value name-val" id="kkjCardName">BUDI SANTOSO</div>
+                    <div class="card-status-row">
+                      <div class="card-status-pill" id="kkjCardStatus">TERVERIFIKASI</div>
+                      <div class="card-title-field" id="kkjCardTitleField">Jomok Sejati, JMK5</div>
+                    </div>
+                  </div>
+                  <hr class="card-divider">
+                  <div class="card-fields-row">
+                    <div><div class="card-field-label">Umur</div><div class="card-field-value" id="kkjCardAge">21 TAHUN</div></div>
+                    <div><div class="card-field-label">Keterangan</div><div class="card-field-value" id="kkjCardNote" style="font-size: 16px;">JOMOK SEJATI, AMANAH</div></div>
+                  </div>
+                  <div><div class="card-field-label">Domisili</div><div class="card-field-value" id="kkjCardCity" style="font-size: 19px;">ROBOGOR, KEKAISARAN RONGAWI</div></div>
+                  <div>
+                    <div class="card-field-label">Level Jomok</div>
+                    <div class="card-level-row"><div class="card-level" id="kkjCardLevelBars"></div><div class="card-level-text" id="kkjCardLevelText">7/10</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-memo-area">
+                <div>
+                  <div class="card-memo-label">Catatan Petugas - Himme Zovaste Rongawe</div>
+                  <div class="card-memo" id="kkjCardMemo">Telah diperiksa oleh tim KKJ per UUN DNKR No. 1/567 SM.</div>
+                </div>
+                <div class="card-sign"><div class="card-sign-line"></div><div class="card-sign-title">Pengurus KKJ</div><div class="card-sign-sub">Pejabat Keterangan Jomok</div></div>
+              </div>
+              <div class="card-footer">
+                <div class="card-footer-left">
+                  <div>Departemen Keterangan Jomok - Mostakaytukam - 567 SM - Jomoknisme (JMK5)</div>
+                  <div class="card-barcode" id="kkjCardBarcode"></div>
+                </div>
+                <div class="card-footer-right"><div id="kkjCardDate">TERBIT 20.12.2026</div><div class="serial" id="kkjCardSerialFooter">KSR-4221-1337</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="download-section">
+          <button type="button" class="btn btn-download" onclick="downloadKkjPng()">Download PNG</button>
+          <button type="button" class="btn" onclick="shareKkj()">Share Kartu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BRAT VIDEO -->
+<div class="page" id="page-bratvid">
+  <section class="hero" style="min-height: auto; padding-bottom: 40px;">
+    <div class="hero-meta"><span class="dot"></span> Brat Video Generator</div>
+    <h1 style="margin-bottom: 16px;"><span class="word">Brat</span><span class="word italic">Video</span></h1>
+    <p class="hero-tagline" style="margin-bottom: 0;">Video style Brat dengan animasi bounce per kata. WebM 60 FPS.</p>
+  </section>
+  <section>
+    <div class="section-head">
+      <div class="section-num">02 / BRAT VIDEO</div>
+      <h2 class="section-title">Buat <span class="italic">Videomu</span></h2>
+    </div>
+    <div class="tool-wrap">
+      <form class="gen-form" onsubmit="event.preventDefault();">
+        <div class="gen-field"><label>Teks</label><input type="text" id="bratText" placeholder="cth: BIG MONEY NEVER COMES CLEAN" value="BIG MONEY NEVER COMES CLEAN"></div>
+        <div class="gen-field">
+          <label>Theme</label>
+          <div class="theme-selector">
+            <button type="button" class="theme-btn theme-white active" data-theme="white" onclick="setBratTheme('white', this)">White</button>
+            <button type="button" class="theme-btn theme-black" data-theme="black" onclick="setBratTheme('black', this)">Black</button>
+            <button type="button" class="theme-btn theme-green" data-theme="green" onclick="setBratTheme('green', this)">Green</button>
+          </div>
+        </div>
+        <div class="gen-field">
+          <label>Blur</label>
+          <div class="blur-selector">
+            <button type="button" class="blur-btn active" data-blur="0" onclick="setBratBlur(0, this)">0</button>
+            <button type="button" class="blur-btn" data-blur="1" onclick="setBratBlur(1, this)">1</button>
+            <button type="button" class="blur-btn" data-blur="2" onclick="setBratBlur(2, this)">2</button>
+            <button type="button" class="blur-btn" data-blur="3" onclick="setBratBlur(3, this)">3</button>
+          </div>
+        </div>
+        <div class="gen-row">
+          <div class="gen-field"><label>Hold Duration (detik)</label><input type="number" id="bratHold" min="0.5" max="5" step="0.1" value="1.5"></div>
+          <div class="gen-field"><label>Fast Progress</label><select id="bratFast"><option value="true">Ya (Parallel)</option><option value="false">Tidak (Sequential)</option></select></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="generateBratVideo()">Generate Video</button>
+        <button type="button" class="btn btn-full" onclick="downloadBratFrame()">Download Frame (PNG)</button>
+      </form>
+      <div class="tool-canvas-wrap">
+        <div class="tool-canvas-container"><canvas id="bratCanvas" width="1000" height="1000"></canvas></div>
+        <div class="status-bar" id="bratStatus">Siap generate.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BRAT 3 -->
+<div class="page" id="page-brat3">
+  <section class="hero" style="min-height: auto; padding-bottom: 40px;">
+    <div class="hero-meta"><span class="dot"></span> Brat 3 Layer</div>
+    <h1 style="margin-bottom: 16px;"><span class="word">Brat</span><span class="word italic">3 Layer</span></h1>
+    <p class="hero-tagline" style="margin-bottom: 0;">Gambar Brat dengan 3 layer teks. PNG 1000x1000.</p>
+  </section>
+  <section>
+    <div class="section-head">
+      <div class="section-num">03 / BRAT 3</div>
+      <h2 class="section-title">Buat <span class="italic">Gambar</span></h2>
+    </div>
+    <div class="tool-wrap">
+      <form class="gen-form" onsubmit="event.preventDefault();">
+        <div class="gen-field"><label>Top Text</label><input type="text" id="brat3Top" placeholder="cth: bego tolol" value="bego tolol"></div>
+        <div class="gen-field"><label>Mid Text</label><input type="text" id="brat3Mid" placeholder="cth: anak hebat" value="anak hebat"></div>
+        <div class="gen-field"><label>Bottom Text</label><input type="text" id="brat3Bot" placeholder="cth: goblok banget" value="goblok banget"></div>
+        <div class="gen-field">
+          <label>Blur</label>
+          <div class="blur-selector">
+            <button type="button" class="blur-btn active" data-blur="0" onclick="setBrat3Blur(0, this)">0</button>
+            <button type="button" class="blur-btn" data-blur="1" onclick="setBrat3Blur(1, this)">1</button>
+            <button type="button" class="blur-btn" data-blur="2" onclick="setBrat3Blur(2, this)">2</button>
+            <button type="button" class="blur-btn" data-blur="3" onclick="setBrat3Blur(3, this)">3</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="generateBrat3()">Generate PNG</button>
+      </form>
+      <div class="tool-canvas-wrap">
+        <div class="tool-canvas-container"><canvas id="brat3Canvas" width="1000" height="1000"></canvas></div>
+        <div class="status-bar" id="brat3Status">Siap generate.</div>
+        <button type="button" class="btn btn-download" onclick="downloadBrat3()">Download PNG</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FAKE DANA -->
+<div class="page" id="page-fakedana">
+  <section class="hero" style="min-height: auto; padding-bottom: 40px;">
+    <div class="hero-meta"><span class="dot"></span> Fake Saldo DANA</div>
+    <h1 style="margin-bottom: 16px;"><span class="word">Fake</span><span class="word italic">DANA</span></h1>
+    <p class="hero-tagline" style="margin-bottom: 0;">Generator fake saldo DANA. Upload background sendiri.</p>
+  </section>
+  <section>
+    <div class="section-head">
+      <div class="section-num">04 / FAKE DANA</div>
+      <h2 class="section-title">Buat <span class="italic">Saldo</span></h2>
+    </div>
+    <div class="tool-wrap">
+      <form class="gen-form" onsubmit="event.preventDefault();">
+        <div class="gen-field"><label>Nominal Saldo</label><input type="text" id="danaAmount" placeholder="cth: 50.000" value="50.000"></div>
+        <div class="gen-field">
+          <label>Background DANA (Opsional)</label>
+          <div class="file-input-wrap"><input type="file" id="danaBg" accept="image/*"><span class="icon">[+]</span><p id="danaBgName">Tap untuk upload background</p></div>
+        </div>
+        <div class="gen-field">
+          <label>Icon Mata (Opsional)</label>
+          <div class="file-input-wrap"><input type="file" id="danaEye" accept="image/*"><span class="icon">[+]</span><p id="danaEyeName">Tap untuk upload icon mata</p></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="generateFakeDana()">Generate PNG</button>
+      </form>
+      <div class="tool-canvas-wrap">
+        <div class="tool-canvas-container"><canvas id="danaCanvas" width="841" height="1870"></canvas></div>
+        <div class="status-bar" id="danaStatus">Siap generate.</div>
+        <button type="button" class="btn btn-download" onclick="downloadFakeDana()">Download PNG</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FAKE OVO -->
+<div class="page" id="page-fakeovo">
+  <section class="hero" style="min-height: auto; padding-bottom: 40px;">
+    <div class="hero-meta"><span class="dot"></span> Fake Saldo OVO</div>
+    <h1 style="margin-bottom: 16px;"><span class="word">Fake</span><span class="word italic">OVO</span></h1>
+    <p class="hero-tagline" style="margin-bottom: 0;">Generator fake saldo OVO. Upload background sendiri.</p>
+  </section>
+  <section>
+    <div class="section-head">
+      <div class="section-num">05 / FAKE OVO</div>
+      <h2 class="section-title">Buat <span class="italic">Saldo</span></h2>
+    </div>
+    <div class="tool-wrap">
+      <form class="gen-form" onsubmit="event.preventDefault();">
+        <div class="gen-field"><label>Nominal Saldo</label><input type="text" id="ovoAmount" placeholder="cth: 5000002828" value="5000002828"></div>
+        <div class="gen-field">
+          <label>Background OVO (Opsional)</label>
+          <div class="file-input-wrap"><input type="file" id="ovoBg" accept="image/*"><span class="icon">[+]</span><p id="ovoBgName">Tap untuk upload background</p></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" onclick="generateFakeOvo()">Generate PNG</button>
+      </form>
+      <div class="tool-canvas-wrap">
+        <div class="tool-canvas-container"><canvas id="ovoCanvas" width="841" height="1870"></canvas></div>
+        <div class="status-bar" id="ovoStatus">Siap generate.</div>
+        <button type="button" class="btn btn-download" onclick="downloadFakeOvo()">Download PNG</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TIKTOK DOWNLOADER -->
+<div class="page" id="page-tiktok">
+  <section class="hero" style="min-height: auto; padding-bottom: 40px;">
+    <div class="hero-meta"><span class="dot"></span> TikTok Video Downloader</div>
+    <h1 style="margin-bottom: 16px;"><span class="word">Download</span><span class="word italic">TikTok</span></h1>
+    <p class="hero-tagline" style="margin-bottom: 0;">Download video TikTok tanpa watermark. Cepat, gratis, tanpa login.</p>
+  </section>
+  <section>
+    <div class="section-head">
+      <div class="section-num">06 / TIKTOK DL</div>
+      <h2 class="section-title">Tempel <span class="italic">Linkmu</span></h2>
+    </div>
+    <div class="downloader-wrap">
+      <div class="downloader-form">
+        <div class="input-wrap">
+          <label>URL Video TikTok</label>
+          <input type="text" id="tiktokUrl" placeholder="https://www.tiktok.com/@username/video/1234567890" autocomplete="off">
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="tiktokBtn" onclick="fetchTiktok()">Ambil Video</button>
+        <div style="font-family: 'Space Mono', monospace; font-size: 11px; color: var(--ink-soft); text-align: center;">Support: TikTok · Douyin · Slides</div>
+      </div>
+      <div class="result-card" id="resultCard">
+        <div class="result-head">
+          <div style="font-family: 'Anton', sans-serif; font-size: 20px; text-transform: uppercase;">Hasil</div>
+          <div class="result-status success" id="resultStatus">BERHASIL</div>
+        </div>
+        <div class="result-author">
+          <img class="result-avatar" id="resultAvatar" src="" alt="avatar">
+          <div class="result-author-info">
+            <div class="result-author-name" id="resultName">-</div>
+            <div class="result-author-username" id="resultUsername">@-</div>
+          </div>
+        </div>
+        <div class="result-title" id="resultTitle">-</div>
+        <div class="result-stats">
+          <div class="stat-box"><div class="stat-value" id="statLikes">0</div><div class="stat-label">Likes</div></div>
+          <div class="stat-box"><div class="stat-value" id="statComments">0</div><div class="stat-label">Komen</div></div>
+          <div class="stat-box"><div class="stat-value" id="statShares">0</div><div class="stat-label">Share</div></div>
+          <div class="stat-box"><div class="stat-value" id="statDuration">0s</div><div class="stat-label">Durasi</div></div>
+        </div>
+        <div id="slidesContainer"></div>
+        <div class="result-preview" id="videoPreview" style="display:none;">
+          <img id="resultCover" src="" alt="cover">
+          <div class="play-icon">▶</div>
+        </div>
+        <div class="download-actions" id="downloadActions">
+          <a class="btn btn-download" id="btnNoWm" href="#" target="_blank" rel="noopener">Download No Watermark</a>
+          <a class="btn" id="btnWm" href="#" target="_blank" rel="noopener">Download With Watermark</a>
+          <a class="btn" id="btnMusic" href="#" target="_blank" rel="noopener">Download Audio (MP3)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-bottom">
+    <span>TOOLS HUB · 2026</span>
+    <span>All-in-One Toolkit</span>
+    <span>v. 1.0.0</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
